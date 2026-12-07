@@ -34,9 +34,23 @@ app.use(
   })
 );
 
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.use("/user", userRouter);
 app.use("/msg", messageRouter);
 app.use("/chat", chatRouter);
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
 
 // Global Error Handler Middleware (prevents hanging requests or leaking unhandled errors)
 app.use((err, req, res, next) => {
@@ -74,9 +88,10 @@ const startServer = async ()=>{
         
         await connectDB();
 
-       app.listen(process.env.PORT,()=>{
-        console.log(`Server has started listenting at port 3000 ${process.env.PORT}`);
-       })
+        const port = process.env.PORT || 3000;
+        app.listen(port, () => {
+          console.log(`Server is listening on port ${port}`);
+        });
     }
     catch(err){
         console.log(err);
