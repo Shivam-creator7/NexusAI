@@ -4,7 +4,7 @@
   "description": "Where speed meets intelligence — next-gen AI generation powered by Nexus AI.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "nodemon index.js",
     "dev": "nodemon index.js"
   },
