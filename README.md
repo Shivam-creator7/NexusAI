@@ -97,5 +97,34 @@ npm run client
 
 ---
 
+## 📡 API Endpoints
+
+| Area | Method & Path | Description |
+| :--- | :--- | :--- |
+| **Health** | `GET /health` | Server health, uptime, and timestamp |
+| **Auth** | `POST /user/signup` | Register a new user account |
+| **Auth** | `POST /user/login` | Log in and issue JWT cookie |
+| **Auth** | `POST /user/logout` | Clear authentication cookie |
+| **Auth** | `GET /user/profile` | Fetch authenticated user profile |
+| **Auth** | `DELETE /user/delete` | Delete authenticated user account |
+| **Sessions** | `POST /chat/createChat` | Create a new learning session |
+| **Sessions** | `POST /chat/upload-document` | Create a session from PDF/PPTX/DOCX/TXT (max 15MB) |
+| **Sessions** | `GET /chat/getRecentChat` | List recent learning sessions |
+| **Sessions** | `GET /chat/:chatId` | Get a single session |
+| **Sessions** | `PATCH /chat/:chatId/knobs` | Update tutor knobs for a session |
+| **Sessions** | `DELETE /chat/:chatId` | Delete a learning session |
+| **Lessons** | `GET /msg/:chatId` | Fetch messages for a session |
+| **Lessons** | `POST /msg/:chatId` | Generate next lesson milestone / response |
+| **Doubts** | `POST /msg/doubt/:chatId` | Ask a contextual doubt in the copilot |
+| **Doubts** | `GET /msg/doubt/:chatId` | Retrieve session doubts |
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+- `Ctrl + B` / `Cmd + B`: Toggle the sessions sidebar (when not typing in an input)
+
+---
+
 ## 🛡️ License
 ISC License
