@@ -1,16 +1,20 @@
-# React + Vite
+# Nexus AI Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite client for the **Nexus AI** adaptive tutor studio.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run from `frontend/`:
 
-## React Compiler
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Create a production bundle in `dist/`
+- `npm run lint` — Lint source files with `oxlint`
+- `npm run preview` — Preview the production build locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/components/` — UI views and modals (`ChatArea.jsx`, `DoubtSidebar.jsx`, `InteractiveQuizCard.jsx`, `MarkdownRenderer.jsx`, `TutorKnobsModal.jsx`, `Sidebar.jsx`, `AuthLandingView.jsx`, `AuthModal.jsx`, `ProfileModal.jsx`, `SuggestedDoubts.jsx`)
+- `src/context/AuthContext.jsx` — Authentication state and session management
+- `src/utils/lessonParser.js` — Parser for extracting `:::quiz` and `:::doubts` blocks from lesson markdown
+- `src/api.js` — Axios HTTP client and backend API helpers
+- `src/App.jsx` — Root application shell and workspace state
