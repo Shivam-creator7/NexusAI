@@ -78,14 +78,11 @@ DEFAULT_AI_MODEL=gemini-3.5-flash
 From the root project directory:
 
 ```bash
-# Install backend dependencies
-cd backend && npm install
-
-# Install frontend dependencies
-cd ../frontend && npm install
+# Install both backend and frontend dependencies
+npm run install:all
 ```
 
-To run both:
+To run and verify the workspace:
 
 ```bash
 # Start backend server (Port 3000)
@@ -93,6 +90,14 @@ npm run server
 
 # Start frontend development server (Port 5173)
 npm run client
+
+# Build and lint frontend
+npm run build
+npm run lint
+
+# Run unit tests
+npm test --prefix backend
+node --test frontend/src/utils/lessonParser.test.js
 ```
 
 ---
