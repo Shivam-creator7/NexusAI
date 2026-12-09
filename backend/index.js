@@ -60,46 +60,17 @@ app.use((err, req, res, next) => {
   });
 });
 
+const startServer = async () => {
+  try {
+    await connectDB();
 
-// https://strikes.in/chat/getRecentChat
-// https://strikes.in/chat/321
-// https://strikes.in/user/login
-// https://strikes.in/user/logout
-// https://strikes.in/user/signup
-// https://strikes.in/user/profile
-
-
-// https://strikes.in/msg/read
-// https://strikes.in/msg/delete
-// https://strikes.in/msg/edit
-
-
-
-// login,signup,logout,profile: user related
-
-// chat api:
-
-// message banege api
-
-
-
-const startServer = async ()=>{
-    try{
-        
-        await connectDB();
-
-        const port = process.env.PORT || 3000;
-        app.listen(port, () => {
-          console.log(`Server is listening on port ${port}`);
-        });
-    }
-    catch(err){
-        console.log(err);
-    }
-}
-
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+      console.log(`Server is listening on port ${port}`);
+    });
+  } catch (err) {
+    console.log(err);
+  }
+};
 
 startServer();
-
-
-// server start, server listen
